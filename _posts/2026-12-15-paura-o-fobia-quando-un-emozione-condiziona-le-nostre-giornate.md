@@ -2,7 +2,7 @@
 title: Paura o fobia? Quando un'emozione condiziona le nostre giornate
 date: 2026-12-15
 categoria: Informazione
-autore: Dott.ssa Ilaria Congiu
+autore: Dott.ssa Noemi Belvedere
 descrizione: Il confine tra Paura e Fobia
 published: true
 ---
