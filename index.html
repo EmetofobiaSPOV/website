@@ -1,5 +1,3 @@
----
----
 <!doctype html>
 <html lang="it" data-theme="neutro">
 <head>
@@ -1116,6 +1114,16 @@
 
              .cards--2 {
                  grid-template-columns: repeat(2, 1fr);
+             }
+
+             .cards--3 {
+                 grid-template-columns: repeat(3, 1fr);
+             }
+
+             @media (max-width: 1000px) {
+                 .cards--3 {
+                     grid-template-columns: 1fr;
+                 }
              }
 
              .card {
@@ -2346,25 +2354,6 @@
                  text-decoration: underline;
                  cursor: pointer;
              }
-
-             /* ---------- Ultimi articoli ---------- */
-             .latest{display:grid;gap:16px}
-             .latest__item{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(22px,2.6vw,32px) clamp(22px,3vw,36px);border-radius:28px;background:var(--card-bg);box-shadow:inset 0 0 0 1px var(--line),var(--card-shadow);color:inherit;text-decoration:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-             .latest__item:hover{transform:translateY(-3px)}
-             .latest__meta{display:grid;gap:10px;justify-items:start;font:500 12px/1.2 "Poppins",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute)}
-             .latest__meta b{font-weight:600;color:var(--tone);background:var(--soft-bg);padding:8px 12px;border-radius:999px}
-             .latest__txt{display:grid;gap:6px}
-             .latest h3{font-size:clamp(19px,1.9vw,24px);font-weight:600;line-height:1.3;margin:0;overflow-wrap:anywhere}
-             .latest__item:hover h3{color:var(--brand-2)}
-             .latest__desc{color:var(--ink-soft);font-size:15.5px}
-             .latest__by{color:var(--ink-mute);font-size:14px}
-             .latest__go{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--soft-bg);color:var(--brand-2);transition:background .3s,color .3s}
-             .latest__item:hover .latest__go{background:var(--brand-2);color:#fff}
-             .latest__go svg{width:20px;height:20px}
-             .latest__empty{margin:0;padding:36px;border-radius:28px;background:var(--card-bg);box-shadow:inset 0 0 0 1px var(--line);text-align:center;color:var(--ink-soft)}
-             .latest__all{margin-top:28px}
-             @media (max-width:800px){.latest__item{grid-template-columns:minmax(0,1fr) auto}.latest__meta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px}}
-
     </style>
 </head>
 <body class="is-loading">
@@ -2391,7 +2380,7 @@
                 <ul class="nav__links" id="menu">
                     <li><a href="#chi-siamo">Chi siamo</a></li>
                     <li><a href="#mission-e-vision">Mission e vision</a></li>
-                    <li><a href="articoli/" data-sezione="#articoli">Articoli</a></li>
+                    <li><a href="articoli/">Articoli</a></li>
                     <li><a href="#ambiti-di-intervento">Ambiti di intervento</a></li>
                     <li><a href="#organigramma">Organigramma</a></li>
                     <li><a href="#diventa-socio">Diventa socio</a></li>
@@ -2512,7 +2501,7 @@
                 </article>
 
                 <article class="mv__col" id="vision">
-                    <span class="eyebrow">02 &#183; Vision</span>
+                    <span class="eyebrow">03 &#183; Vision</span>
                     <h2 class="section__title">La nostra <span class="soft">vision</span></h2>
                     <p class="mv__quote">Immaginiamo un futuro in cui l'emetofobia sia maggiormente conosciuta, riconosciuta e compresa.</p>
                     <p>Un futuro in cui chi ne soffre non debba pi&#249; sentirsi costretto a giustificare le proprie paure, a nascondere le proprie difficolt&#224; o a sentirsi solo perch&#233; gli altri non comprendono ci&#242; che sta vivendo.</p>
@@ -2522,22 +2511,6 @@
                     <p style="margin:0"><strong>Perch&#233; insieme possiamo dare maggiore voce all'emetofobia e alle persone che la vivono, affinch&#233; nessuno si senta pi&#249; solo.</strong></p>
                 </article>
 
-            </div>
-        </section>
-
-        <!-- ===================== ARTICOLI (elenco automatico: _includes/ultimi-articoli.html) ===================== -->
-        <section class="section" id="articoli" style="padding-top:0">
-            <div class="wrap">
-                <div class="section__head">
-                    <span class="eyebrow">03 &#183; Articoli</span>
-                    <h2 class="section__title">Gli articoli dei <span class="soft">nostri professionisti</span></h2>
-                    <p class="section__sub">Approfondimenti e consigli per conoscere meglio l'emetofobia. Ecco gli ultimi pubblicati.</p>
-                </div>
-                {% include ultimi-articoli.html %}
-                <a class="btn latest__all" href="articoli/">
-                    Leggi tutti i nostri articoli
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                </a>
             </div>
         </section>
 
@@ -2552,7 +2525,7 @@
 
                 </div>
 
-                <div class="cards cards--2">
+                <div class="cards cards--3">
                     <article class="card service">
                         <span class="service__num" aria-hidden="true">01</span>
                         <div class="service__icon">
@@ -2571,6 +2544,16 @@
                         <h3>Gruppo di Auto Mutuo Aiuto</h3>
                         <p>Momenti di confronto e condivisione tra persone che vivono esperienze simili: uno spazio sicuro in cui raccontarsi, ascoltare e sentirsi meno soli.</p>
                         <a class="service__tag" href="#contatti">Chiedi informazioni</a>
+                    </article>
+
+                    <article class="card service">
+                        <span class="service__num" aria-hidden="true">03</span>
+                        <div class="service__icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 4.5v13.5c4 0 7 .5 9 2 2-1.5 5-2 9-2V4.5c-4 0-7 .5-9 2z" /><path d="M12 6.5V20" /></svg>
+                        </div>
+                        <h3>Informazione e divulgazione</h3>
+                        <p>Offriamo informazioni chiare e affidabili per conoscere meglio l'emetofobia, con articoli e approfondimenti curati dai nostri professionisti.</p>
+                        <a class="service__tag" href="articoli/">Leggi i nostri articoli</a>
                     </article>
                 </div>
             </div>
@@ -2975,8 +2958,8 @@
             burger.addEventListener("click", () => toggleMenu(!nav.classList.contains("is-open")));
             nav.querySelectorAll(".nav__links a").forEach((a) => a.addEventListener("click", () => toggleMenu(false)));
 
-            const navLinks = [...document.querySelectorAll(".nav__links a[href^='#']:not(.btn), .nav__links a[data-sezione]")];
-            const sections = navLinks.map((a) => document.querySelector(a.dataset.sezione || a.getAttribute("href")));
+            const navLinks = [...document.querySelectorAll(".nav__links a[href^='#']:not(.btn)")];
+            const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href")));
             const onScroll = () => {
                 nav.classList.toggle("is-scrolled", scrollY > 30);
                 let active = -1;
